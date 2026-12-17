@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lê Đại Dũng</title>
+    <meta charset="utf-8">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        .main-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            padding: 20px 30px;
+        }
+
+        .h1 {
+            text-align: center;
+            color: blue;
+            font-size: 28px;
+            margin-top: 0;
+        }
+
+        .hd {
+            background-color: red;
+            color: white;
+            text-align: center;
+        }
+
+        .hd h1 {
+            margin: 0 0 10px 0;
+            font-size: 24px;
+        }
+
+        .hd h3 {
+            margin: 0;
+        }
+
+        .nm {
+            background-color: gray;
+            text-align: center;
+            word-spacing: 10px;
+        }
+
+        .nm a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            padding: 5px 10px;
+            transition: 0.3s;
+        }
+
+        .nm a:hover {
+            background-color: red;
+            border-radius: 20px;
+            color: white;
+        }
+
+        .ct {
+            background-color: yellow;
+        }
+
+        .ft {
+            background-color: lightcyan;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .bd {
+            border-style: solid;
+            border-color: #0D47A1;
+            border-width: 2px;
+            margin: 15px 0;
+            padding: 15px 20px;
+            border-radius: 20px;
+            transition: 0.2s;
+        }
+
+        .bd1 {
+            border-style: solid;
+            border-color: red;
+            border-width: 2px;
+            margin: 15px 0;
+            padding: 15px 20px;
+            border-radius: 20px;
+            transition: 0.2s;
+        }
+
+        .bd:hover, .bd1:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .cs {
+            cursor: pointer;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background-color: red;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .info-table th,
+        .info-table td {
+            border: 2px solid #1E88E5;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        .info-table th {
+            background-color: #1E88E5;
+            color: black;
+            font-weight: bold;
+            width: 35%;
+        }
+
+        .info-table td {
+            background-color: #fff;
+        }
+
+        .info-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .info-list li {
+            background: #ffe4e1;
+            margin: 8px 0;
+            padding: 8px 15px;
+            border-radius: 25px;
+            border-left: 5px solid #1E88E5;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 1rem;
+            margin: 1.2rem 0;
+        }
+
+        .gallery img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 3px solid red;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .gallery img:hover {
+            transform: scale(0.96);
+            border-color: #1E88E5;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        audio, video {
+            width: 100%;
+            margin: 10px 0;
+            border-radius: 30px;
+        }
+
+        video {
+            max-height: 300px;
+            background: #000;
+        }
+
+        p {
+            margin: 10px 0;
+        }
+
+        h2 {
+            color: #1E88E5;
+            border-left: 5px solid #1E88E5;
+            padding-left: 15px;
+            margin-top: 0;
+        }
+
+        #gioi-thieu, #hinh-anh, #am-thanh, #vid {
+            scroll-margin-top: 20px;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #1E88E5;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            text-align: center;
+            text-decoration: none;
+            font-size: 28px;
+            font-weight: bold;
+            line-height: 50px;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        .back-to-top:hover {
+            background-color: #ff6b6b;
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+        }
+
+        @media (max-width: 600px) {
+            .main-container {
+                padding: 15px;
+            }
+            .bd, .bd1 {
+                padding: 12px;
+            }
+            .info-table th, .info-table td {
+                padding: 8px 10px;
+            }
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+                font-size: 24px;
+                line-height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <h1 class="h1">✨ TRANG WEB CÁ NHÂN ✨</h1>
+
+        <div class="hd bd">
+            <h1>🏫 TRƯỜNG THPT CẨM MỸ</h1>
+            <h3>⭐ Chào mừng bạn đến với trang web của học sinh lớp 12A1 ⭐</h3>
+        </div>
+
+        <div class="nm bd cs">
+            <a href="index.html">Trang chủ</a> |
+            <a href="#gioi-thieu">Giới thiệu</a> |
+            <a href="#hinh-anh">Hình ảnh</a> |
+            <a href="#am-thanh">Âm thanh</a> |
+            <a href="#vid">Video</a>
+        </div>
+
+        <div id="trang-chu"></div>
+
+        <div id="gioi-thieu" class="ct bd1">
+            <h2>📖 Giới thiệu bản thân</h2>
+            
+            <table class="info-table">
+                <tr>
+                    <th>✨ Họ và tên</th>
+                    <td>Lê Đại Dũng</td>
+                </tr>
+                <tr>
+                    <th>📚 Lớp</th>
+                    <td>12A1</td>
+                </tr>
+                <tr>
+                    <th>💻 Sở thích</th>
+                    <td>Nghe nhạc và đọc sách</td>
+                </tr>
+            </table>
+        </div>
+
+        <div id="hinh-anh" class="ct bd1">
+            <h2>🖼️ Hình ảnh</h2>
+            <div class="gallery">
+                <img src="anh2.jpg" alt="Dũng">
+                <img src="anh1.jpg" alt="Danh">
+                <img src="anh4.jpg" alt="Thùy">
+                <img src="anh3.jpg" alt="Lam">
+            </div>
+        </div>
+
+        <div id="am-thanh" class="ct bd1">
+            <h2>🎵 Âm thanh yêu thích</h2>
+            <audio src="a2.mp3" controls></audio>
+        </div>
+
+        <div id="vid" class="ct bd1">
+            <h2>🎬 Video hoạt động</h2>
+            <video src="vid2.mp4" controls></video>
+        </div>
+
+        <div class="ft bd1">
+            <p>© 2026 - Thiết kế web cơ bản</p>
+            <p>📧 Liên hệ: ledaidungkxy@gmail.com</p>
+        </div>
+    </div>
+
+    <a href="#" class="back-to-top" title="Lên đầu trang">⬆️</a>
+</body>
+</html>

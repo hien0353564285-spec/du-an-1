@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Nguyễn Phạm Thành Danh - Khung cá nhân</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', 'Fira Code', 'Poppins', monospace, system-ui;
+            background: radial-gradient(circle at 20% 40%, #0A1128, #020617);
+            color: #EFF6FF;  
+            line-height: 1.68;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* Hiệu ứng nền động giữ nguyên */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(20, 100, 200, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(150, 200, 255, 0.05) 1px, transparent 1px),
+                radial-gradient(2px 2px at 25% 45%, rgba(255, 230, 150, 0.25) 1px, transparent 1px);
+            background-size: 45px 45px, 45px 45px, 70px 70px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* STICKY HEADER - ĐẶT NGOÀI KHUNG để dính chắc chắn */
+        .sticky-top {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(2, 10, 25, 0.85);
+            border-bottom: 1px solid #22D3EE80;
+            box-shadow: 0 8px 20px -6px rgba(0, 255, 255, 0.15);
+            width: 100%;
+        }
+
+        .header {
+            background: linear-gradient(115deg, #0a1220 0%, #17233b 35%, #7c2d12 100%);
+            padding: 1rem 2rem 0.8rem;
+            text-align: center;
+            border-bottom: 2px solid #FACC15;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+        .header h1 {
+            font-size: 2.1rem;
+            background: linear-gradient(135deg, #FFFFFF, #A5F0FF, #FFD966, #FFB27A);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+            letter-spacing: -0.5px;
+            font-weight: 700;
+        }
+        .header .sub {
+            color: #FDE68A;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            font-weight: 600;
+            text-shadow: 0 0 6px #FFB34750;
+        }
+
+        .nav-bold {
+            background: rgba(1, 12, 24, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 0.7rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #0EA5E9;
+            border-top: 1px solid #38BDF8;
+        }
+
+        .nav-bold a {
+            color: #E0F2FE;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.9rem;
+            padding: 6px 20px;
+            border-radius: 60px;
+            background: #0F1F33cc;
+            transition: 0.25s;
+            border: 1px solid #FFD966AA;
+            backdrop-filter: blur(4px);
+            letter-spacing: 0.3px;
+            font-family: 'Fira Code', monospace;
+            cursor: pointer;
+        }
+
+        .nav-bold a:hover {
+            background: #FACC15;
+            color: #020617;
+            transform: translateY(-3px);
+            box-shadow: 0 0 12px #FACC15, 0 5px 12px rgba(250,204,21,0.5);
+            border-color: #FFF0AA;
+        }
+
+        /* KHUNG NHỎ GIỮA - container chính */
+        .glass-wrapper {
+            max-width: 880px;
+            width: 90%;
+            margin: 30px auto;
+            background: rgba(3, 12, 26, 0.65);
+            backdrop-filter: blur(14px);
+            border-radius: 2.5rem;
+            border: 1px solid rgba(34, 211, 238, 0.6);
+            box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(250, 204, 21, 0.25) inset;
+            overflow: hidden;
+        }
+
+        .main-content {
+            width: 100%;
+            background: transparent;
+        }
+
+        .content-section {
+            padding: 2rem 2rem 1rem;
+        }
+
+        /* Các card - thêm scroll-margin-top để khi neo không bị che bởi header */
+        .card {
+            background: rgba(6, 18, 34, 0.8);
+            backdrop-filter: blur(6px);
+            border-radius: 2rem;
+            padding: 1.8rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(0, 230, 255, 0.3);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,200,0.05);
+            transition: all 0.25s;
+            scroll-margin-top: 100px;  /* Quan trọng: tránh bị header che */
+        }
+        .card:hover {
+            border-color: #FACC15;
+            box-shadow: 0 8px 25px rgba(250, 204, 21, 0.25), inset 0 1px 1px rgba(255,255,210,0.1);
+            background: rgba(8, 22, 44, 0.88);
+        }
+
+        .card h2 {
+            font-size: 1.85rem;
+            border-left: 6px solid #22D3EE;
+            padding-left: 1rem;
+            margin-bottom: 1.6rem;
+            color: #FEF3C7;
+            text-shadow: 0 1px 2px #00000050;
+            font-weight: 700;
+            background: linear-gradient(120deg, #FEF3C7, #B9F3FF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 1.2rem;
+            margin: 1.2rem 0;
+        }
+        .gallery img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 1.5rem;
+            border: 2px solid #2DD4BF;
+            box-shadow: 0 5px 14px rgba(0,0,0,0.5);
+            transition: 0.2s;
+            background: #030C1A;
+        }
+        .gallery img:hover {
+            transform: scale(0.97);
+            border-color: #FACC15;
+            box-shadow: 0 0 18px #FACC15AA, 0 8px 20px black;
+        }
+
+        .info-line {
+            margin: 14px 0;
+            padding-bottom: 6px;
+            border-bottom: 1px dashed #38BDF8;
+            color: #E2F0FF;
+        }
+        .info-line strong {
+            color: #FDE047;
+            display: inline-block;
+            min-width: 110px;
+            font-weight: 800;
+        }
+        .info-line a {
+            color: #7DD3FC;
+            text-decoration: underline;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+        .info-line a:hover {
+            color: #FACC15;
+            text-shadow: 0 0 3px #FFD966;
+        }
+
+        .hobby-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            list-style: none;
+            margin: 20px 0;
+        }
+        .hobby-list li {
+            background: linear-gradient(135deg, #101F33, #07152B);
+            padding: 8px 24px;
+            border-radius: 80px;
+            border-left: 4px solid #22D3EE;
+            font-weight: 600;
+            color: #FEF9E3;
+            box-shadow: 0 2px 8px black;
+            transition: 0.2s;
+            font-family: 'Fira Code', monospace;
+        }
+        .hobby-list li:hover {
+            border-left-color: #FACC15;
+            background: #11253E;
+            transform: translateY(-2px);
+        }
+
+        audio, video {
+            width: 100%;
+            border-radius: 20px;
+            margin-top: 10px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+            border: 1px solid #4ADE80;
+        }
+
+        .media-block {
+            background: rgba(0, 10, 25, 0.7);
+            border-radius: 1.5rem;
+            padding: 1rem 1.4rem;
+            margin: 1.8rem 0;
+            border-left: 5px solid #FACC15;
+            backdrop-filter: blur(4px);
+            transition: 0.2s;
+        }
+        .media-block p {
+            color: #FEE9C8;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .media-block small {
+            color: #BAE6FD;
+        }
+
+        .footer {
+            background: #030711cc;
+            backdrop-filter: blur(8px);
+            text-align: center;
+            padding: 1.2rem;
+            font-size: 0.8rem;
+            color: #BAE6FD;
+            border-top: 1px solid #FACC1566;
+        }
+        .footer a {
+            color: #FFE484;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        @media (max-width: 680px) {
+            .glass-wrapper {
+                width: 95%;
+                margin: 20px auto;
+            }
+            .content-section { padding: 1rem; }
+            .card { padding: 1rem; scroll-margin-top: 120px; }
+            .card h2 { font-size: 1.4rem; }
+            .nav-bold a { font-size: 0.75rem; padding: 4px 12px;}
+        }
+    </style>
+</head>
+<body>
+
+<!-- STICKY HEADER - ĐẶT BÊN NGOÀI KHUNG, DÍNH VÀO BODY -->
+<div class="sticky-top" id="stickyHeader">
+    <div class="header">
+        <h1> Nguyễn Phạm Thành Danh</h1>
+        <div class="sub">💻 Lớp 12A1 - THPT Cẩm Mỹ  💻</div>
+    </div>
+    <div class="nav-bold">
+        <a href="#gioi-thieu">📌 Giới thiệu</a>
+        <a href="#so-thich">🎯 Sở thích</a>
+        <a href="#media">🎬 Media</a>
+        <a href="#lien-he">📞 Liên hệ</a>
+        <a href="index.html">🏠 Về trang chủ</a>
+    </div>
+</div>
+
+<div class="glass-wrapper">
+    <div class="main-content">
+        <div class="content-section">
+            <div id="gioi-thieu" class="card">
+                <h2>🌠 Giới thiệu</h2>
+                <div class="info-line"><strong>🌟 Họ tên:</strong> Nguyễn Phạm Thành Danh</div>
+                <div class="info-line"><strong>🎂 Ngày sinh:</strong> 24/02/2008</div>
+                <div class="info-line"><strong>📍 Địa chỉ:</strong> Xuân Đường, Đồng Nai</div>
+                <div class="info-line"><strong>📚 Lớp:</strong> 12A1</div>
+            </div>
+
+            <div id="so-thich" class="card">
+                <h2>🎨 Sở thích</h2>
+                <ul class="hobby-list">
+                    <li>💻 Lập trình</li>
+                    <li>♟️ Cờ vua</li>
+                    <li>...</li>
+                </ul>
+            </div>
+
+            <div id="media" class="card">
+                <p style="color: #FDE68A; margin-bottom: 12px;"><strong>🖼️ Hình ảnh chân dung / bạn bè</strong></p>
+                <div class="gallery">
+                    <img src="anh1.jpg" alt="Chân dung Danh">
+                    <img src="anh2.jpg" alt="Dũng">
+                    <img src="anh3.jpg" alt="Lam">
+                    <img src="anh4.jpg" alt="Thùy">
+                </div>
+                <div class="media-block">
+                    <p><strong>🎙️ Âm thanh</strong></p>
+                    <audio controls><source src="a1.mp3" type="audio/mpeg"></audio>
+                </div>
+                <div class="media-block">
+                    <p><strong>🎥 Video</strong></p>
+                    <video controls width="100%" style="max-height: 400px; width:100%; object-fit: cover; border-radius: 1rem;">
+                        <source src="vid1.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+
+            <div id="lien-he" class="card">
+                <h2>📬 Liên hệ</h2>
+                <div class="info-line"><strong>📧 Email:</strong> thanhdanhlk24@gmail.com</div>
+                <div class="info-line"><strong>📘 Facebook:</strong> <a href="https://www.facebook.com/nptdanh" target="_blank" style="color:#7DD3FC;">facebook.com/nptdanh</a></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 - Thiết kế web</p>
+            <p>Liên hệ: thanhdanhlk24@gmail.com</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // Lấy chiều cao của sticky header
+        function getStickyHeight() {
+            const sticky = document.getElementById('stickyHeader');
+            return sticky ? sticky.offsetHeight : 0;
+        }
+
+        // Cập nhật scroll-padding-top để neo mượt
+        function updateScrollPadding() {
+            const height = getStickyHeight();
+            document.documentElement.style.scrollPaddingTop = height + 'px';
+        }
+
+        // Xử lý click menu: KHÔNG dùng hash mặc định, tự tính toán vị trí
+        const allLinks = document.querySelectorAll('.nav-bold a[href^="#"]');
+        allLinks.forEach(link => {
+            const href = link.getAttribute('href');
+            // Chỉ xử lý link nội bộ (bắt đầu bằng # và không phải index.html)
+            if (href && href !== '#' && href !== 'index.html' && href.startsWith('#')) {
+                link.addEventListener('click', function(e) {
+                    const targetId = href.substring(1);
+                    if (!targetId) return;
+                    
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        e.preventDefault();  // Chặn hành vi mặc định
+                        
+                        const stickyHeight = getStickyHeight();
+                        const elementRect = targetElement.getBoundingClientRect();
+                        const absoluteElementTop = elementRect.top + window.pageYOffset;
+                        const scrollToPosition = absoluteElementTop - stickyHeight;
+                        
+                        window.scrollTo({
+                            top: scrollToPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            }
+        });
+
+        // Xử lý khi tải trang có hash (VD: domain.com#so-thich)
+        if (window.location.hash) {
+            setTimeout(() => {
+                const targetId = window.location.hash.substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    const stickyHeight = getStickyHeight();
+                    const elementRect = targetElement.getBoundingClientRect();
+                    const absoluteElementTop = elementRect.top + window.pageYOffset;
+                    const scrollToPosition = absoluteElementTop - stickyHeight;
+                    window.scrollTo({
+                        top: scrollToPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            }, 100);
+        }
+
+        updateScrollPadding();
+        window.addEventListener('resize', updateScrollPadding);
+        
+        console.log("✅ ĐÃ SỬA: Sticky header đặt ngoài khung, khi nhấn menu header ĐỨNG YÊN, không bị cuộn theo!");
+    })();
+</script>
+</body>
+</html>

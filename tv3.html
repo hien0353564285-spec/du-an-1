@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Trương Trúc Lam</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        .main-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            padding: 20px 30px;
+        }
+
+        .h1 {
+            text-align: center;
+            color: blue;
+            font-size: 28px;
+            margin-top: 0;
+        }
+
+        .loichao {
+            background-color: lightpink;
+            color: #333;
+            text-align: center;
+        }
+
+        .loichao h1 {
+            margin: 0 0 10px 0;
+            font-size: 24px;
+        }
+
+        .trangchu {
+            background-color: lightcyan;
+            text-align: center;
+            word-spacing: 2.5px;
+        }
+
+        .trangchu a {
+            text-decoration: none;
+            color: #d63384;
+            font-weight: bold;
+            padding: 5px 10px;
+            transition: 0.3s;
+        }
+
+        .trangchu a:hover {
+            background-color: pink;
+            border-radius: 20px;
+            color: white;
+        }
+
+        .noidung {
+            background-color: lightyellow;
+        }
+
+        .chantrang {
+            background-color: lavender;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .dongkhung {
+            border-style: solid;
+            border-color: #ffb6c1;
+            border-width: 2px;
+            margin: 15px 0;
+            padding: 15px 20px;
+            border-radius: 20px;
+            transition: 0.2s;
+        }
+
+        .dongkhung:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Style cho bảng */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background-color: #fff9e6;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .info-table th,
+        .info-table td {
+            border: 2px solid #ffb6c1;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        .info-table th {
+            background-color: #ffb6c1;
+            color: #d63384;
+            font-weight: bold;
+            width: 35%;
+        }
+
+        .info-table td {
+            background-color: #fff;
+        }
+
+        .info-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .info-list li {
+            background: #ffe4e1;
+            margin: 8px 0;
+            padding: 8px 15px;
+            border-radius: 25px;
+            border-left: 5px solid #d63384;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 1rem;
+            margin: 1.2rem 0;
+        }
+
+        .gallery img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 3px solid #d63384;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .gallery img:hover {
+            transform: scale(0.96);
+            border-color: #ff6b6b;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        audio, video {
+            width: 100%;
+            margin: 10px 0;
+            border-radius: 30px;
+        }
+
+        video {
+            max-height: 300px;
+            background: #000;
+        }
+
+        p {
+            margin: 10px 0;
+        }
+
+        h2 {
+            color: #d63384;
+            border-left: 5px solid #d63384;
+            padding-left: 15px;
+            margin-top: 0;
+        }
+
+        #gioi-thieu, #hinh-anh, #am-thanh, #vid, #nhom-nhac {
+            scroll-margin-top: 20px;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #d63384;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            text-align: center;
+            text-decoration: none;
+            font-size: 28px;
+            font-weight: bold;
+            line-height: 50px;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        .back-to-top:hover {
+            background-color: #ff6b6b;
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+        }
+
+        /* Style cho phần nhóm nhạc yêu thích */
+        .music-group-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin: 20px 0;
+        }
+
+        .music-card {
+            display: flex;
+            flex-wrap: wrap;
+            background: linear-gradient(145deg, #fff5f8, #ffeef4);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #ff99bb;
+        }
+
+        .music-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .music-img {
+            flex: 0 0 140px;
+            background: #ffe0e7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .music-img img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+            border: 3px solid #d63384;
+            transition: 0.2s;
+        }
+
+        .music-img img:hover {
+            transform: scale(1.02);
+            border-color: #ff6b6b;
+        }
+
+        .music-content {
+            flex: 1;
+            padding: 16px 22px;
+            background: #fffafc;
+        }
+
+        .music-title {
+            font-size: 1.7rem;
+            font-weight: bold;
+            color: #c2185b;
+            margin: 0 0 6px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .music-title span {
+            background: #d63384;
+            color: white;
+            font-size: 0.75rem;
+            padding: 4px 14px;
+            border-radius: 40px;
+            letter-spacing: 0.5px;
+        }
+
+        .music-sub {
+            font-style: italic;
+            color: #e6739f;
+            margin: 5px 0 12px 0;
+            font-size: 0.95rem;
+            border-left: 3px solid #d63384;
+            padding-left: 12px;
+        }
+
+        .music-description {
+            color: #2c3e50;
+            line-height: 1.5;
+            margin: 12px 0;
+            font-size: 0.95rem;
+        }
+
+        .song-list {
+            background: #ffeef4;
+            padding: 8px 15px;
+            border-radius: 25px;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            color: #a13e63;
+            display: inline-block;
+        }
+
+        @media (max-width: 600px) {
+            .main-container {
+                padding: 15px;
+            }
+            .dongkhung {
+                padding: 12px;
+            }
+            .info-table th, .info-table td {
+                padding: 8px 10px;
+            }
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+                font-size: 24px;
+                line-height: 45px;
+            }
+            .music-card {
+                flex-direction: column;
+            }
+            .music-img {
+                flex: auto;
+                padding: 20px;
+            }
+            .music-img img {
+                width: 110px;
+                height: 110px;
+            }
+            .music-title {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <h1 class="h1">✨ TRANG WEB CÁ NHÂN ✨</h1>
+
+        <div class="loichao dongkhung">
+            <h1>🏫 THPT CẨM MỸ</h1>
+            <p>🌸 Chào mừng đến với trang web của học sinh lớp 12A1 🌸</p>
+        </div>
+
+        <div class="trangchu dongkhung">
+            <a href="index.html">Trang chủ</a> |
+            <a href="#gioi-thieu">Giới thiệu</a> |
+            <a href="#hinh-anh">Hình ảnh</a> |
+            <a href="#am-thanh">Âm thanh</a> |
+            <a href="#vid">Video</a> |
+            <a href="#nhom-nhac">Nhóm nhạc yêu thích</a>
+        </div>
+
+        <div id="trang-chu"></div>
+
+        <div id="gioi-thieu" class="noidung dongkhung">
+            <h2>📖 Giới thiệu</h2>
+            
+            <table class="info-table">
+                <tr>
+                    <th>✨ Họ và tên</th>
+                    <td>Trương Trúc Lam</td>
+                </tr>
+                <tr>
+                    <th>📚 Lớp</th>
+                    <td>12A1</td>
+                </tr>
+                <tr>
+                    <th>💻 Sở thích</th>
+                    <td>Học Tin học và tham gia các hoạt động ngoại khoá</td>
+                </tr>
+            </table>
+        </div>
+
+        <div id="hinh-anh" class="dongkhung">
+            <h2>🖼️ Hình ảnh</h2>            
+            <div class="gallery">
+                <img src="anh3.jpg" alt="Lam">
+                <img src="anh4.jpg" alt="Thùy">
+                <img src="anh1.jpg" alt="Danh">
+                <img src="anh2.jpg" alt="Dũng">
+            </div>
+        </div>
+
+        <div id="am-thanh" class="dongkhung">
+            <h2>🎵 Âm thanh yêu thích</h2>
+            <audio src="a3.mp3" controls></audio>
+        </div>
+
+        <div id="vid" class="dongkhung">
+            <h2>🎬 Video</h2>
+            <video src="vid3.mp4" controls></video>
+        </div>
+
+        <!-- PHẦN MỚI: NHÓM NHẠC YÊU THÍCH (BLACKPINK, BTS, KPOP) -->
+        <div id="nhom-nhac" class="dongkhung">
+            <h2>🎤 Nhóm nhạc yêu thích</h2>
+            <div class="music-group-grid">
+                
+                <!-- BLACKPINK -->
+                <div class="music-card">
+                    <div class="music-img">
+                        <img src="bp.jpg" alt="BLACKPINK">
+                    </div>
+                    <div class="music-content">
+                        <div class="music-title">
+                            🖤 BLACKPINK
+                            <!--<span>Girlgroup Kpop</span>-->
+                        </div>
+                        <div class="music-sub">Jisoo • Jennie • Rosé • Lisa | “BLACKPINK IN YOUR AREA”</div>
+                        <div class="music-description">
+                            BLACKPINK là nhóm nhạc nữ đình đám của YG Entertainment, gây sốt toàn cầu với phong cách mạnh mẽ, 
+                            cá tính và những màn trình diễn bùng nổ. Các hit như “DDU-DU DDU-DU”, “Kill This Love”, “How You Like That”, 
+                            “Lovesick Girls” luôn thống trị các bảng xếp hạng. Các thành viên không chỉ tài năng về ca hát, nhảy múa 
+                            mà còn là biểu tượng thời trang, truyền cảm hứng cho hàng triệu fan trên thế giới (BLINK).
+                        </div>
+                        <div class="song-list">
+                            🎧 Bài hát tiêu biểu: DDU-DU DDU-DU, Kill This Love, How You Like That, Pink Venom, Shut Down
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BTS -->
+                <div class="music-card">
+                    <div class="music-img">
+                        <img src="bts.jpg" alt="BTS">
+                    </div>
+                    <div class="music-content">
+                        <div class="music-title">
+                            💜 BTS <!--(Bangtan Boys)-->
+                            <!--<span>Boygroup Kpop</span>-->
+                        </div>
+                        <div class="music-sub">RM • Jin • SUGA • j-hope • Jimin • V • Jungkook | “Borahae”</div>
+                        <div class="music-description">
+                            BTS là nhóm nhạc nam toàn cầu đã phá vỡ mọi kỷ lục, lan tỏa thông điệp yêu thương và tự khám phá bản thân. 
+                            Từ “No More Dream” đến “Dynamite”, “Butter”, “Permission to Dance” hay “Spring Day”, BTS luôn chạm đến trái tim 
+                            người nghe qua ca từ ý nghĩa và giai điệu đa dạng. Họ là niềm tự hào của Kpop, truyền cảm hứng cho cộng đồng ARMY 
+                            toàn cầu về sự cố gắng, đoàn kết và sự chân thành.
+                        </div>
+                        <div class="song-list">
+                            🎧 Bài hát tiêu biểu: Dynamite, Butter, Spring Day, Boy With Luv, DNA, Mic Drop
+                        </div>
+                    </div>
+                </div>
+
+                <div class="music-card">
+                    <div class="music-img">
+                        <img src="bb.jpg" alt="Kpop">
+                    </div>
+                    <div class="music-content">
+                        <div class="music-title">
+                             KPOP <!--(Nhạc Hàn)-->
+                            <!--<span>Văn hóa đại chúng</span>-->
+                        </div>
+                        <div class="music-sub">Vũ điệu sôi động, giai điệu bắt tai và màn trình diễn đỉnh cao</div>
+                        <div class="music-description">
+                            KPOP không chỉ là một thể loại âm nhạc mà còn là một hiện tượng văn hóa toàn cầu. Từ những nhóm nhạc huyền thoại 
+                            như BIGBANG, Girls' Generation, cho đến các thế hệ mới như TWICE, Red Velvet, NCT, NewJeans, IVE, (G)I-DLE, 
+                            KPOP mang đến sự đa dạng về phong cách, vũ đạo đẹp mắt và fandom cuồng nhiệt. Tôi đặc biệt yêu thích sự sáng tạo 
+                            không ngừng và năng lượng tích cực mà KPOP truyền tải.
+                        </div>
+                        <div class="song-list">
+                            🎧 Một số nhóm tiêu biểu: TWICE, NewJeans, IVE, Red Velvet, LE SSERAFIM, aespa, NCT 127
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chantrang dongkhung">
+            <p>© 2026 - Thiết kế web cơ bản</p>
+            <p>📧 Liên hệ: tmy82858@gmail.com</p>
+        </div>
+    </div>
+
+    <a href="#" class="back-to-top" title="Lên đầu trang">⬆️</a>
+</body>
+</html>

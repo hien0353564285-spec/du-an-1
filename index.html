@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ngôi nhà chung - Nhóm 4 | Gắn kết yêu thương</title>
+        <meta charset="utf-8"> 
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+                background: radial-gradient(circle at 10% 30%, #0a0f2a, #030617);
+                color: #f0f3ff;
+                scroll-behavior: smooth;
+            }
+
+            /* ----- TÔNG MÀU CHỦ ĐẠO: COSMIC DREAM (xanh đen + tím + hồng neon) ----- */
+            :root {
+                --bg-deep: #0b0e1a;
+                --primary-glow: #c084fc;
+                --secondary-glow: #f472b6;
+                --accent-gold: #facc15;
+                --card-bg: rgba(18, 22, 45, 0.7);
+                --border-neon: rgba(192, 132, 252, 0.5);
+                --text-light: #f1f5ff;
+                --text-dim: #cbd5e6;
+                --gradient-main: linear-gradient(135deg, #0f172a, #1e1b4b);
+                --gradient-hover: linear-gradient(135deg, #2e1065, #4c1d95);
+                --shadow-neon: 0 8px 20px rgba(192, 132, 252, 0.25);
+            }
+
+            .h1 {
+                text-align: center;
+                background: linear-gradient(125deg, #facc15, #f472b6, #a855f7);
+                background-clip: text;
+                -webkit-background-clip: text;
+                color: transparent;
+                font-size: 2.5rem;
+                margin: 30px 0 20px;
+                letter-spacing: 2px;
+                font-weight: 800;
+                text-shadow: 0 0 8px rgba(250, 204, 21, 0.3);
+                animation: fadeInDown 0.8s ease;
+            }
+
+            @keyframes fadeInDown {
+                from {
+                    opacity: 0;
+                    transform: translateY(-25px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .hd {
+                background: linear-gradient(145deg, #0c0f2c, #12163f);
+                backdrop-filter: blur(4px);
+                border: 1px solid rgba(192, 132, 252, 0.4);
+                border-radius: 48px;
+                margin: 15px 20px 20px;
+                padding: 35px 20px;
+                text-align: center;
+                box-shadow: 0 20px 35px -8px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            }
+
+            .hd h1 {
+                font-size: 2.2rem;
+                background: linear-gradient(120deg, #facc15, #e879f9);
+                background-clip: text;
+                -webkit-background-clip: text;
+                color: transparent;
+                letter-spacing: 1px;
+            }
+
+            .hd h3 {
+                font-weight: 400;
+                color: #cbd5ff;
+                margin-top: 12px;
+                font-size: 1.1rem;
+                text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+            }
+
+            /* Thanh điều hướng - liên kết mượt */
+            .nm {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 18px;
+                padding: 18px 25px;
+                background: rgba(10, 14, 35, 0.75);
+                backdrop-filter: blur(12px);
+                border-bottom: 1px solid rgba(192, 132, 252, 0.6);
+                border-top: 1px solid rgba(244, 114, 182, 0.4);
+                margin-bottom: 12px;
+            }
+
+            .nav-link {
+                text-align: center;
+                color: #f0eefc;
+                border: 1px solid rgba(192, 132, 252, 0.7);
+                font-size: 0.95rem;
+                text-decoration: none;
+                font-weight: 600;
+                padding: 8px 24px;
+                border-radius: 60px;
+                background: rgba(0, 0, 0, 0.4);
+                transition: all 0.25s ease;
+                display: inline-block;
+                white-space: nowrap;
+                letter-spacing: 0.6px;
+                backdrop-filter: blur(4px);
+            }
+
+            @media (max-width: 640px) {
+                .nav-link {
+                    white-space: normal;
+                    font-size: 0.8rem;
+                    padding: 6px 16px;
+                }
+            }
+
+            .nav-link:hover {
+                background: linear-gradient(95deg, #c084fc, #f472b6);
+                color: #0a0a1f;
+                border-color: #facc15;
+                transform: translateY(-3px);
+                box-shadow: 0 8px 18px rgba(192, 132, 252, 0.5);
+            }
+
+            .ct {
+                background: rgba(15, 20, 45, 0.65);
+                backdrop-filter: blur(12px);
+                border-radius: 56px;
+                margin: 25px 22px;
+                padding: 30px 28px;
+                border: 1px solid rgba(192, 132, 252, 0.45);
+                box-shadow: 0 25px 40px -12px black;
+                transition: all 0.3s;
+            }
+
+            .ft {
+                background: #050814;
+                text-align: center;
+                padding: 28px 20px;
+                border-top: 2px solid #c084fc;
+                color: #cbd5f0;
+                font-weight: 400;
+                margin-top: 20px;
+            }
+
+            .ft p {
+                margin: 8px 0;
+                letter-spacing: 0.5px;
+            }
+
+            /* ===== GIÁO VIÊN GRID - SỬA LỖI MẤT CHỮ: TĂNG CHIỀU RỘNG TỐI ĐA ===== */
+            .teachers-grid {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 35px 50px;
+                margin: 45px 0 30px;
+            }
+
+            .teacher-avatar {
+                text-align: center;
+                cursor: pointer;
+                transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+                width: 220px;          /* Tăng lên 220px để chứa hoàn toàn "Thầy Nguyễn Thanh Hiền" không bị cắt */
+                max-width: 100%;
+                flex-shrink: 0;
+            }
+
+            .teacher-avatar:hover {
+                transform: translateY(-10px) scale(1.02);
+                filter: drop-shadow(0 0 12px #f472b6);
+            }
+
+            .avatar-circle {
+                width: 140px;
+                height: 140px;
+                margin: 0 auto 16px;
+                border-radius: 50%;
+                overflow: hidden;
+                border: 3px solid #facc15;
+                box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.6), 0 12px 25px rgba(0,0,0,0.4);
+                background: linear-gradient(145deg, #2d2b55, #1e1a3a);
+                transition: 0.2s;
+            }
+
+            .avatar-circle img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+
+            /* QUAN TRỌNG: tên giáo viên hiển thị ĐẦY ĐỦ, KHÔNG BỊ CHE, KHÔNG XUỐNG DÒNG */
+            .teacher-avatar h4 {
+                font-size: 1rem;
+                margin-top: 12px;
+                margin-bottom: 8px;
+                font-weight: 700;
+                background: linear-gradient(135deg, #facc15, #e879f9);
+                background-clip: text;
+                -webkit-background-clip: text;
+                color: transparent;
+                white-space: nowrap;      /* BẮT BUỘC KHÔNG XUỐNG DÒNG */
+                overflow: visible;        /* KHÔNG CẮT CHỮ */
+                text-overflow: clip;      /* KHÔNG THÊM DẤU ... */
+                line-height: 1.35;
+                padding: 0 6px;
+                letter-spacing: 0.2px;
+                width: 100%;
+                display: block;
+            }
+
+            .teacher-avatar p {
+                font-size: 0.75rem;
+                background: rgba(192, 132, 252, 0.2);
+                display: inline-block;
+                padding: 5px 16px;
+                border-radius: 40px;
+                color: #facc15;
+                font-weight: 600;
+                backdrop-filter: blur(2px);
+                margin-top: 4px;
+                white-space: nowrap;
+            }
+
+            /* RESPONSIVE: trên màn hình quá nhỏ, cho phép tên xuống dòng nhưng vẫn hiển thị đầy đủ chữ, không bị mất */
+            @media (max-width: 900px) {
+                .teacher-avatar {
+                    width: 200px;
+                }
+                .teacher-avatar h4 {
+                    white-space: normal;
+                    word-break: keep-all;
+                    font-size: 0.95rem;
+                    line-height: 1.3;
+                }
+                .avatar-circle {
+                    width: 125px;
+                    height: 125px;
+                }
+            }
+
+            @media (max-width: 700px) {
+                .teachers-grid {
+                    gap: 30px;
+                }
+                .teacher-avatar {
+                    width: 180px;
+                }
+                .teacher-avatar h4 {
+                    font-size: 0.9rem;
+                    white-space: normal;
+                }
+                .avatar-circle {
+                    width: 115px;
+                    height: 115px;
+                }
+                .teacher-avatar p {
+                    white-space: normal;
+                    font-size: 0.7rem;
+                    padding: 4px 12px;
+                }
+            }
+
+            @media (max-width: 500px) {
+                .teacher-avatar {
+                    width: 160px;
+                }
+                .teacher-avatar h4 {
+                    font-size: 0.85rem;
+                }
+                .avatar-circle {
+                    width: 105px;
+                    height: 105px;
+                }
+            }
+
+            /* teacher detail panel */
+            .teacher-detail-panel {
+                background: linear-gradient(125deg, rgba(25, 30, 55, 0.95), rgba(15, 18, 40, 0.98));
+                backdrop-filter: blur(16px);
+                border-radius: 48px;
+                margin: 20px 0 40px;
+                overflow: hidden;
+                border: 1px solid rgba(250, 204, 21, 0.5);
+                box-shadow: 0 20px 32px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+            }
+
+            .detail-content {
+                padding: 28px 32px;
+                display: none;
+            }
+
+            .detail-content.active-detail {
+                display: block;
+                animation: glowRise 0.5s ease-out;
+            }
+
+            @keyframes glowRise {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                    filter: blur(2px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                    filter: blur(0);
+                }
+            }
+
+            .teacher-detail-header {
+                display: flex;
+                align-items: center;
+                gap: 24px;
+                flex-wrap: wrap;
+                background: rgba(192, 132, 252, 0.15);
+                padding: 15px 24px;
+                border-radius: 60px;
+                margin-bottom: 24px;
+                border: 1px solid rgba(244, 114, 182, 0.4);
+            }
+
+            .teacher-detail-header img {
+                width: 85px;
+                height: 85px;
+                border-radius: 50%;
+                border: 3px solid #facc15;
+                box-shadow: 0 0 0 2px #c084fc;
+                object-fit: cover;
+            }
+
+            .teacher-detail-header h3 {
+                font-size: 1.9rem;
+                background: linear-gradient(125deg, #facc15, #f472b6);
+                background-clip: text;
+                -webkit-background-clip: text;
+                color: transparent;
+                font-weight: 800;
+                word-break: break-word;
+            }
+
+            .teacher-bio {
+                font-size: 1rem;
+                line-height: 1.55;
+                background: rgba(0, 0, 0, 0.45);
+                padding: 18px 22px;
+                border-radius: 40px;
+                color: #e2e8ff;
+                border-left: 4px solid #facc15;
+                margin-bottom: 28px;
+            }
+
+            .teacher-gallery {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 28px;
+                justify-content: center;
+                margin-top: 20px;
+            }
+
+            .gallery-card {
+                flex: 1 1 250px;
+                background: rgba(0, 0, 0, 0.5);
+                backdrop-filter: blur(4px);
+                border-radius: 36px;
+                padding: 18px 14px 20px;
+                text-align: center;
+                transition: 0.2s;
+                border: 1px solid rgba(192, 132, 252, 0.5);
+            }
+
+            .gallery-card img {
+                width: 100%;
+                height: 170px;
+                object-fit: cover;
+                border-radius: 32px;
+                margin-bottom: 14px;
+                border: 2px solid #facc15;
+                box-shadow: 0 6px 14px rgba(0,0,0,0.5);
+            }
+
+            .gallery-card p {
+                font-style: italic;
+                color: #ffeaac;
+                font-size: 0.85rem;
+                font-weight: 500;
+                background: rgba(0,0,0,0.4);
+                padding: 5px 12px;
+                border-radius: 32px;
+                display: inline-block;
+            }
+
+            .close-detail-btn {
+                background: linear-gradient(95deg, #c084fc, #f472b6);
+                border: none;
+                padding: 10px 28px;
+                border-radius: 60px;
+                font-weight: bold;
+                color: #0b0b1f;
+                cursor: pointer;
+                margin-top: 28px;
+                font-size: 0.9rem;
+                transition: 0.2s;
+                box-shadow: 0 5px 12px rgba(192,132,252,0.5);
+            }
+
+            .close-detail-btn:hover {
+                background: linear-gradient(95deg, #f472b6, #facc15);
+                transform: scale(0.97);
+                box-shadow: 0 0 15px #facc15;
+            }
+
+            /* sections chung */
+            .section h2 {
+                font-size: 1.9rem;
+                margin: 25px 0 20px;
+                padding-left: 20px;
+                border-left: 6px solid #facc15;
+                background: linear-gradient(120deg, #facc15, #e879f9);
+                background-clip: text;
+                -webkit-background-clip: text;
+                color: transparent;
+                font-weight: 700;
+            }
+
+            .strength-list, .activities {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 28px;
+                margin-top: 25px;
+            }
+
+            .strength-card {
+                background: rgba(20, 25, 55, 0.7);
+                backdrop-filter: blur(8px);
+                padding: 24px 18px;
+                border-radius: 36px;
+                flex: 1 1 200px;
+                text-align: center;
+                border: 1px solid rgba(192, 132, 252, 0.4);
+                transition: all 0.2s;
+            }
+
+            .strength-card h3 {
+                color: #facc15;
+                font-size: 1.5rem;
+                margin-bottom: 12px;
+            }
+
+            .strength-card p {
+                color: #d9e2ff;
+            }
+
+            .act-item {
+                background: rgba(18, 22, 55, 0.75);
+                backdrop-filter: blur(8px);
+                border-radius: 42px;
+                padding: 20px;
+                flex: 1 1 280px;
+                border: 1px solid rgba(244, 114, 182, 0.5);
+                transition: 0.2s;
+            }
+
+            .act-item img, .act-item video {
+                width: 100%;
+                border-radius: 32px;
+                max-height: 180px;
+                object-fit: cover;
+                margin-bottom: 12px;
+                border: 1px solid #facc15;
+            }
+
+            .act-item .img-row {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                margin-top: 15px;
+            }
+
+            .act-item .img-row img {
+                width: 100%;
+                height: auto;
+                max-height: 160px;
+            }
+
+            .img-row {
+                display: flex;
+                gap: 20px;
+                margin-top: 30px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .img-row img {
+                border-radius: 32px;
+                box-shadow: 0 12px 20px rgba(0, 0, 0, 0.4);
+                width: 180px;
+                height: 135px;
+                object-fit: cover;
+                border: 2px solid #c084fc;
+                transition: 0.2s;
+            }
+
+            .img-row img:hover {
+                transform: scale(1.02);
+                border-color: #facc15;
+            }
+
+            .video-showcase {
+                background: rgba(0, 0, 0, 0.55);
+                border-radius: 48px;
+                padding: 28px 24px;
+                margin-top: 30px;
+                border: 1px solid rgba(250, 204, 21, 0.6);
+                backdrop-filter: blur(6px);
+            }
+
+            .video-showcase h3 {
+                font-size: 1.6rem;
+                margin-bottom: 24px;
+                text-align: center;
+                color: #facc15;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .video-row {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 30px;
+                justify-content: center;
+                align-items: stretch;
+            }
+
+            .video-card {
+                flex: 1 1 350px;
+                max-width: 500px;
+                background: rgba(10, 14, 38, 0.8);
+                border-radius: 40px;
+                padding: 20px 18px 24px;
+                transition: 0.2s;
+                border: 1px solid rgba(192, 132, 252, 0.7);
+                text-align: center;
+            }
+
+            .video-card video {
+                width: 100%;
+                border-radius: 32px;
+                border: 2px solid #facc15;
+                box-shadow: 0 12px 22px rgba(0,0,0,0.5);
+                background: #000;
+                max-height: 240px;
+                object-fit: cover;
+            }
+
+            .video-card p {
+                margin-top: 16px;
+                font-weight: 500;
+                color: #ffeaac;
+                font-size: 0.9rem;
+                background: rgba(192,132,252,0.2);
+                display: inline-block;
+                padding: 6px 20px;
+                border-radius: 60px;
+            }
+
+            @media (max-width: 860px) {
+                .video-card {
+                    flex: 1 1 100%;
+                    max-width: 100%;
+                }
+            }
+
+            .custom-audio-card {
+                background: rgba(0, 0, 0, 0.45);
+                border-radius: 42px;
+                padding: 20px;
+                margin-top: 30px;
+                border: 1px solid #f472b6;
+            }
+
+            .custom-audio-card audio, .custom-audio-card video {
+                filter: drop-shadow(0 0 6px #c084fc);
+            }
+
+            a, button {
+                transition: all 0.2s ease;
+            }
+
+            /* hiệu ứng chữ neon nhẹ */
+            .ft p:first-child {
+                color: #facc15;
+            }
+        </style>
+    </head>
+    <body>
+        
+        <h1 class="h1">🌌 NGÔI NHÀ CHUNG  ✨  NHÓM 4 🌌</h1>
+        
+        <div class="hd">
+            <h1>TRƯỜNG THPT CẨM MỸ</h1>
+            <h3>⚡ Lớp 12A1 - Nhóm 4 | Gắn kết yêu thương, vững bước tương lai ⚡</h3>
+        </div>
+        
+        <div class="nm">
+            <a href="index.html" class="nav-link">🏠 Trang chủ</a>
+            <a href="tv1.html" class="nav-link">👤 Nguyễn Phạm Thành Danh</a>
+            <a href="tv2.html" class="nav-link">👤 Lê Đại Dũng</a>
+            <a href="tv3.html" class="nav-link">👤 Trương Trúc Lam</a>
+            <a href="tv4.html" class="nav-link">👤 Trương Nguyễn Đan Thùy</a>
+        </div>
+        
+        <div class="ct">
+            <div class="section">
+                <h2>📖 Thầy Cô - Người lái đò huyền thoại</h2>
+                <div class="teachers-grid" id="teachersGrid"></div>
+                <div id="teacherDetailContainer"></div>
+            </div>
+            
+            <div class="section">
+                <h2>⭐ Điểm mạnh của Nhóm 4 - Lớp 12A1</h2>
+                <div class="strength-list">
+                    <div class="strength-card">
+                        <h3>🏃‍♂️ Làm là xong</h3>
+                        <p>Không trì hoãn, không lý do. Hoàn thành trước deadline là chuyện bình thường.</p>
+                    </div>
+                    <div class="strength-card">
+                        <h3>🤖 Ứng dụng AI</h3>
+                        <p>Biết cách dùng ChatGPT, Midjourney, Copilot để hỗ trợ học tập và làm việc hiệu quả.</p>
+                    </div>
+                    <div class="strength-card">
+                        <h3>😎 Không toxic</h3>
+                        <p>Môi trường lành mạnh, không cạnh tranh tiêu cực. Ai cũng muốn giúp ai thành công.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>🎉 Hoạt động nổi bật của Lớp & Nhóm</h2>
+                <div class="activities">
+                    <div class="act-item">
+                        <h3 style="color:#facc15;">📚 Học tập</h3>
+                        <p>Những khoảnh khắc tập trung, sôi nổi xây dựng bài cùng thầy cô. Không khí học tập luôn hào hứng và nghiêm túc.</p>
+                        <div class="img-row" style="flex-direction: column;">
+                            <img src="st1.jpg" alt="Học nhóm">
+                            <img src="st2.jpg" alt="Học nhóm">
+                            <img src="st3.jpg" alt="Học nhóm">
+                        </div>
+                    </div>
+                    <div class="act-item">
+                        <h3 style="color:#facc15;">🎤 Văn nghệ</h3>
+                        <p>Ngày hội, sinh hoạt chủ nhiệm, văn nghệ... Mỗi khoảnh khắc đều là kỷ niệm đẹp.</p>
+                        <div class="img-row" style="flex-direction: column;">
+                            <img src="mua1.jpg" alt="Văn nghệ">
+                            <img src="mua2.jpg" alt="Văn nghệ">
+                            <img src="mua3.jpg" alt="Văn nghệ">
+                        </div>
+                    </div>
+                    <div class="act-item">
+                        <h3 style="color:#facc15;">⚽ Thể thao bùng nổ</h3>
+                        <p>Những phút giây hết mình trên sân cỏ, tiếp thêm năng lượng cho học tập.</p>
+                        <div class="img-row" style="flex-direction: column;">
+                            <img src="sp1.jpg" alt="Thể thao">
+                            <img src="sp2.jpg" alt="Thể thao">
+                            <img src="sp3.jpg" alt="Thể thao">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="video-showcase">
+                <h3>🎬 VIDEO HOẠT ĐỘNG VĂN NGHỆ & NGOẠI KHÓA 🎬</h3>
+                <div class="video-row">
+                    <div class="video-card">
+                        <video src="vi1.mp4" controls preload="metadata"></video>
+                    </div>
+                    <div class="video-card">
+                        <video src="vi2.mp4" controls preload="metadata"></video>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: center; margin-top: 18px;">
+    <p style="display: inline-flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; background: rgba(192, 132, 252, 0.15); padding: 10px 20px; border-radius: 60px; border: 1px solid rgba(244, 114, 182, 0.4); text-align: center; opacity: 0.9; font-style: italic; width: auto; margin: 0;">
+        ✨ <a href="https://youtu.be/r6BsEiYZ6Lk?si=8cKxkv7PNRHI1dKH" target="_blank" style="color: #facc15; text-decoration: none; background: transparent; cursor: pointer;">👉 Những khoảnh khắc đẹp trong hoạt động văn nghệ</a> ✨
+    </p>
+</div>
+            </div>
+            
+        </div>
+        
+        <div class="ft">
+            <p>📧 Email: nhom4@ngoinhachung.edu.vn | ☎️ Hotline: 0987 654 321</p>
+            <p>2026 - Thiết kế web nhóm 4 | THPT Cẩm Mỹ</p>
+            <p>💌 Liên hệ: thanhdanhlk24@gmail.com</p>
+        </div>
+        
+        <script>
+            const teachersData = [
+                {
+                    id: 1,
+                    name: "Thầy Nguyễn Lê Vũ",
+                    subject: "GVCN - Toán",
+                    avatar: "avt1.jpg",
+                    bio: "🌟 Thầy Nguyễn Lê Vũ là giáo viên chủ nhiệm tận tâm, luôn truyền cảm hứng học Toán qua những bài giảng sáng tạo và gần gũi. Thầy dìu dắt lớp 12A1 vững bước, luôn lắng nghe và thấu hiểu từng học trò. Dưới sự dẫn dắt của thầy, tập thể lớp không ngừng tiến bộ và gắn kết.",
+                    gallery: [
+                        { img: "LV1.jpg", caption: "" },
+                        { img: "LV2.jpg", caption: "" },
+                        { img: "LV3.jpg", caption: "" }
+                    ]
+                },
+                {
+                    id: 2,
+                    name: "Cô Hoàng Thị Hải",
+                    subject: "Ngữ Văn",
+                    avatar: "avt2.jpg",
+                    bio: "🍃 Cô Hoàng Thị Hải khơi gợi vẻ đẹp văn chương, giúp học sinh yêu thêm tiếng Việt. Cô luôn lắng nghe và đồng hành cùng từng trang viết, truyền cảm hứng sáng tạo qua những áng thơ văn. Nhờ cô, chúng em thêm trân trọng ngôn ngữ và biết cách bày tỏ cảm xúc chân thành.",
+                    gallery: [
+                        { img: "HH1.jpg", caption: "" },
+                        { img: "HH2.jpg", caption: "" },
+                        { img: "HH3.jpg", caption: "" }
+                    ]
+                },
+                {
+                    id: 3,
+                    name: "Cô Trần Hoài Dạ Vũ",
+                    subject: "Tiếng Anh",
+                    avatar: "avt3.jpg",
+                    bio: "🌏 Cô Trần Hoài Dạ Vũ truyền lửa đam mê tiếng Anh với phương pháp tương tác cao. Lớp học của cô luôn tràn đầy năng lượng và sự tự tin, giúp chúng em mạnh dạn giao tiếp và khám phá văn hóa quốc tế. Cô là người bạn đồng hành đáng yêu trên hành trình hội nhập.",
+                    gallery: [
+                        { img: "TV1.jpg", caption: "" },
+                        { img: "TV2.jpg", caption: "" },
+                        { img: "TV3.jpg", caption: "" }
+                    ]
+                },
+                {
+                    id: 4,
+                    name: "Thầy Nguyễn Thanh Hiền",
+                    subject: "Tin Học",
+                    avatar: "avt4.jpg",
+                    bio: "💻 Thầy Nguyễn Thanh Hiền là chuyên gia tin học, giúp học sinh làm chủ công nghệ, lập trình sáng tạo. Thầy luôn khuyến khích tư duy giải quyết vấn đề và cập nhật những xu hướng mới nhất. Nhờ thầy, chúng em tự tin chinh phục các kỳ thi Tin học và yêu thích lĩnh vực công nghệ số.",
+                    gallery: [
+                        { img: "NH1.jpg", caption: "" },
+                        { img: "NH2.jpg", caption: "" },
+                        { img: "NH3.jpg", caption: "" }
+                    ]
+                },
+                {
+                    id: 5,
+                    name: "Thầy Phạm Văn Hường",
+                    subject: "Tin Học - Đoàn trường",
+                    avatar: "avt5.jpg",
+                    bio: "⚙️ Thầy Phạm Văn Hường có phong cách giảng dạy mạch lạc, tận tâm. Thầy luôn cập nhật công nghệ mới và truyền đạt dễ hiểu, giúp học sinh yêu thích môn Tin. Bên cạnh đó, thầy còn nhiệt huyết với các hoạt động Đoàn trường, luôn đồng hành và tạo sân chơi bổ ích cho học sinh.",
+                    gallery: [
+                        { img: "PH1.jpg", caption: "" },
+                        { img: "PH2.jpg", caption: "" },
+                        { img: "PH3.jpg", caption: "" }
+                    ]
+                }
+            ];
+            
+            function renderTeachersGrid() {
+                const container = document.getElementById('teachersGrid');
+                if (!container) return;
+                container.innerHTML = '';
+                teachersData.forEach(teacher => {
+                    const teacherDiv = document.createElement('div');
+                    teacherDiv.className = 'teacher-avatar';
+                    teacherDiv.setAttribute('data-id', teacher.id);
+                    teacherDiv.innerHTML = `
+                        <div class="avatar-circle">
+                            <img src="${teacher.avatar}" alt="${teacher.name}">
+                        </div>
+                        <h4>${teacher.name}</h4>
+                        <p>${teacher.subject}</p>
+                    `;
+                    teacherDiv.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        toggleTeacherDetail(teacher.id);
+                    });
+                    container.appendChild(teacherDiv);
+                });
+            }
+            
+            let currentOpenId = null;
+            const detailContainer = document.getElementById('teacherDetailContainer');
+            
+            function toggleTeacherDetail(id) {
+                if (currentOpenId === id) {
+                    closePanel();
+                    return;
+                }
+                if (currentOpenId !== null) closePanelImmediately();
+                const teacher = teachersData.find(t => t.id === id);
+                if (!teacher) return;
+                
+                const panel = document.createElement('div');
+                panel.className = 'teacher-detail-panel';
+                panel.id = 'activeTeacherPanel';
+                let galleryHtml = '';
+                teacher.gallery.forEach(imgObj => {
+                    galleryHtml += `
+                        <div class="gallery-card">
+                            <img src="${imgObj.img}" alt="image">
+                            <p>✨ ${imgObj.caption}</p>
+                        </div>
+                    `;
+                });
+                panel.innerHTML = `
+                    <div class="detail-content">
+                        <div class="teacher-detail-header">
+                            <img src="${teacher.avatar}" alt="${teacher.name}">
+                            <h3>${teacher.name}</h3>
+                        </div>
+                        <div class="teacher-bio">
+                            🌟 ${teacher.bio}
+                        </div>
+                        <div style="margin: 6px 0 8px 12px; font-weight:600; color:#facc15;">📸 Khoảnh khắc bên thầy/cô</div>
+                        <div class="teacher-gallery">
+                            ${galleryHtml}
+                        </div>
+                        <div style="text-align:center; margin-top: 20px;">
+                            <button class="close-detail-btn">✖️ Thu gọn</button>
+                        </div>
+                    </div>
+                `;
+                detailContainer.innerHTML = '';
+                detailContainer.appendChild(panel);
+                const contentDiv = panel.querySelector('.detail-content');
+                if (contentDiv) contentDiv.classList.add('active-detail');
+                currentOpenId = teacher.id;
+                const closeBtn = panel.querySelector('.close-detail-btn');
+                if (closeBtn) closeBtn.addEventListener('click', () => closePanel());
+            }
+            
+            function closePanel() {
+                if (currentOpenId === null) return;
+                const panel = document.getElementById('activeTeacherPanel');
+                if (panel) panel.remove();
+                currentOpenId = null;
+                if (detailContainer) detailContainer.innerHTML = '';
+            }
+            
+            function closePanelImmediately() {
+                const panel = document.getElementById('activeTeacherPanel');
+                if (panel) panel.remove();
+                if (detailContainer) detailContainer.innerHTML = '';
+                currentOpenId = null;
+            }
+            
+            renderTeachersGrid();
+        </script>
+    </body>
+</html>

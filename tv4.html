@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trương Nguyễn Đan Thùy</title>
+    <meta charset="utf-8">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        .main-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            padding: 20px 30px;
+        }
+
+        .canle {
+            text-align: center;
+            color: blue;
+            font-size: 28px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .dautrang {
+            background-color: lavender;
+            text-align: center;
+            border-color: #9b59b6;
+        }
+
+        .dautrang h2 {
+            margin: 0 0 10px 0;
+        }
+
+        .dieuhuong {
+            background-color: lightgray;
+            text-align: center;
+            word-spacing: 5px;
+        }
+
+        .dieuhuong a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: bold;
+            padding: 5px 10px;
+            transition: 0.3s;
+        }
+
+        .dieuhuong a:hover {
+            background-color: #9b59b6;
+            border-radius: 20px;
+            color: white;
+        }
+
+        .noidung {
+            background-color: lightsalmon;
+        }
+
+        .chantrang {
+            background-color: lightcyan;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .dongkhung {
+            border-style: solid;
+            border-color: #e74c3c;
+            border-width: 2px;
+            margin: 15px 0;
+            padding: 15px 20px;
+            border-radius: 20px;
+            transition: 0.2s;
+        }
+
+        .dongkhung:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background-color: #fff9e6;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .info-table th,
+        .info-table td {
+            border: 2px solid #e74c3c;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        .info-table th {
+            background-color: #e74c3c;
+            color: white;
+            font-weight: bold;
+            width: 35%;
+        }
+
+        .info-table td {
+            background-color: #fff;
+        }
+
+        .info-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .info-list li {
+            background: #ffe4e1;
+            margin: 8px 0;
+            padding: 8px 15px;
+            border-radius: 25px;
+            border-left: 5px solid #e74c3c;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 1rem;
+            margin: 1.2rem 0;
+        }
+
+        .gallery img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 3px solid #e74c3c;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .gallery img:hover {
+            transform: scale(0.96);
+            border-color: #c0392b;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        audio, video {
+            width: 100%;
+            margin: 10px 0;
+            border-radius: 30px;
+        }
+
+        video {
+            max-height: 300px;
+            background: #000;
+        }
+
+        p {
+            margin: 10px 0;
+        }
+
+        h2 {
+            color: #e74c3c;
+            border-left: 5px solid #f39c12;
+            padding-left: 15px;
+            margin-top: 0;
+        }
+
+        #gioi-thieu, #hinh-anh, #am-thanh, #vid, #truyen-yeu-thich {
+            scroll-margin-top: 20px;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #e74c3c;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            text-align: center;
+            text-decoration: none;
+            font-size: 28px;
+            font-weight: bold;
+            line-height: 50px;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        .back-to-top:hover {
+            background-color: #c0392b;
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+        }
+
+        .story-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin: 20px 0;
+        }
+
+        .story-card {
+            display: flex;
+            flex-wrap: wrap;
+            background: #fffaf0;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #ffb6a3;
+        }
+
+        .story-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .story-img {
+            flex: 0 0 140px;
+            background: #fdd9b5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .story-img img {
+            width: 120px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+            border: 2px solid #e74c3c;
+            transition: 0.2s;
+        }
+
+        .story-img img:hover {
+            transform: scale(1.02);
+            border-color: #f39c12;
+        }
+
+        .story-content {
+            flex: 1;
+            padding: 16px 20px;
+            background: linear-gradient(135deg, #fff8f0, #fff2e5);
+        }
+
+        .story-title {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #c0392b;
+            margin: 0 0 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .story-title span {
+            background: #e74c3c;
+            color: white;
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 40px;
+        }
+
+        .story-sub {
+            font-style: italic;
+            color: #e67e22;
+            margin: 5px 0 12px 0;
+            font-size: 0.95rem;
+            border-left: 3px solid #e67e22;
+            padding-left: 12px;
+        }
+
+        .story-description {
+            color: #2c3e50;
+            line-height: 1.5;
+            margin: 12px 0;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 600px) {
+            .main-container {
+                padding: 15px;
+            }
+            .dongkhung {
+                padding: 12px;
+            }
+            .info-table th, .info-table td {
+                padding: 8px 10px;
+            }
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+                font-size: 24px;
+                line-height: 45px;
+            }
+            .story-card {
+                flex-direction: column;
+            }
+            .story-img {
+                flex: auto;
+                padding: 20px;
+            }
+            .story-img img {
+                width: 130px;
+                height: 170px;
+            }
+            .story-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="canle">
+            <strong>✨ TRANG WEB CÁ NHÂN ✨</strong>
+        </div>
+
+        <div class="dautrang dongkhung">
+            <h2>🏫 Trường THPT Cẩm Mỹ</h2>
+            <p>🌸 Chào mừng bạn đến với trang web của học sinh lớp 12A1 🌸</p>
+        </div>
+
+        <div class="dieuhuong dongkhung">
+            <a href="index.html">Trang chủ</a> |
+            <a href="#gioi-thieu">Giới thiệu</a> |
+            <a href="#hinh-anh">Hình ảnh</a> |
+            <a href="#am-thanh">Âm thanh</a> |
+            <a href="#vid">Video</a> |
+            <a href="#truyen-yeu-thich">Truyện yêu thích</a>
+        </div>
+
+        <div id="trang-chu"></div>
+
+        <div id="gioi-thieu" class="noidung dongkhung">
+            <h2>📖 Giới thiệu bản thân</h2>
+            
+            <table class="info-table">
+                <tr>
+                    <th>👤 Họ và tên</th>
+                    <td>Trương Nguyễn Đan Thùy</td>
+                </tr>
+                <tr>
+                    <th>📚 Lớp</th>
+                    <td>12A1</td>
+                </tr>
+                <tr>
+                    <th>🎯 Sở thích</th>
+                    <td>Học Tin học và tham gia các hoạt động ngoại khóa</td>
+                </tr>
+            </table>
+        </div>
+
+        <div id="hinh-anh" class="noidung dongkhung">
+            <h2>🖼️ Hình ảnh</h2>
+            <div class="gallery">
+                <img src="anh4.jpg" alt="Thùy">
+                <img src="anh3.jpg" alt="Lam">
+                <img src="anh2.jpg" alt="Dũng">
+                <img src="anh1.jpg" alt="Danh">
+            </div>
+        </div>
+
+        <div id="am-thanh" class="noidung dongkhung">
+            <h2>🎵 Âm thanh yêu thích</h2>
+            <audio src="a4.mp3" controls></audio>
+        </div>
+
+        <div id="vid" class="noidung dongkhung">
+            <h2>🎬 Video</h2>
+            <video src="vid4.mp4" controls></video>
+        </div>
+
+        <div id="truyen-yeu-thich" class="noidung dongkhung">
+            <h2>📚 Truyện yêu thích</h2>
+            <div class="story-grid">
+                
+                <div class="story-card">
+                    <div class="story-img">
+                        <img src="conan.jpg" alt="Bìa truyện Conan">
+                    </div>
+                    <div class="story-content">
+                        <div class="story-title">
+                            🕵️‍♂️ Thám tử lừng danh Conan
+                            <span>Manga - Trinh thám</span>
+                        </div>
+                        <div class="story-sub">Gosho Aoyama | Logic, bí ẩn và công lý</div>
+                        <div class="story-description">
+                            Chàng thám tử trung học Shinichi Kudo bị tổ chức Áo Đen ép uống thuốc độc và biến thành cậu bé Conan. 
+                            Những vụ án hóc búa, tình huống gay cấn và hành trình phá án đầy mưu trí của Conan cùng các cộng sự 
+                            luôn khiến người đọc hồi hộp đến từng phút giây. Bộ truyện không chỉ mang đến những pha suy luận logic 
+                            mà còn khắc họa sâu sắc tình bạn, tình yêu và khát vọng bảo vệ công lý.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story-card">
+                    <div class="story-img">
+                        <img src="do.jpg" alt="Bìa truyện Doraemon">
+                    </div>
+                    <div class="story-content">
+                        <div class="story-title">
+                            🤖 Doraemon
+                            <span>Manga - Giải trí</span>
+                        </div>
+                        <div class="story-sub">Fujiko F. Fujio | Tuổi thơ, ước mơ và tình bạn</div>
+                        <div class="story-description">
+                            Chú mèo máy đến từ thế kỷ 22 Doraemon cùng cậu bé Nobita, Shizuka, Jaian và Xeko đã trở thành 
+                            những người bạn thân thiết của biết bao thế hệ. Với bảo bối thần kỳ từ chiếc túi thần, Doraemon giúp 
+                            Nobita vượt qua khó khăn, học được bài học quý giá về sự cố gắng và lòng tốt. Truyện mang tiếng cười 
+                            hồn nhiên nhưng cũng chan chứa tình cảm gia đình và tình bạn ấm áp.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story-card">
+                    <div class="story-img">
+                        <img src="harry.jpg" alt="Bìa Harry Potter và Hòn đá Phù thủy">
+                    </div>
+                    <div class="story-content">
+                        <div class="story-title">
+                            ⚡ Harry Potter và Hòn đá Phù thủy
+                            <span>Fantasy - Phép thuật</span>
+                        </div>
+                        <div class="story-sub">J.K. Rowling | Kỳ ảo, tình bạn và lòng dũng cảm</div>
+                        <div class="story-description">
+                            Harry Potter – cậu bé mồ côi bị dì dượng ngược đãi phát hiện ra mình là phù thủy và bước vào thế giới 
+                            phép thuật tại trường Hogwarts. Tại đây cậu tìm thấy tình bạn chân thành với Ron và Hermione, 
+                            đồng thời đối mặt với Chúa tể Hắc ám Voldemort. Cuộc phiêu lưu kỳ thú, những bài học về sự hy sinh 
+                            và tình yêu thương khiến bộ truyện trở thành tượng đài văn học.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chantrang dongkhung">
+            <p>© 2026 - Thiết kế web cơ bản</p>
+            <p>📧 Lien he: truongconghung1970@gmail.com</p>
+        </div>
+    </div>
+
+    <a href="#" class="back-to-top" title="Lên đầu trang">⬆️</a>
+</body>
+</html>
